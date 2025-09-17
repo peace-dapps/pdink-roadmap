@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PickleDink Roadmap</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --dark-blue: #003366;
+            --bright-green: #8DC63F;
+            --white: #FFFFFF;
+            --black: #000000;
+            --dark-green: #6da030;
+            --light-blue: #004880;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background-color: var(--dark-blue);
+            color: var(--white);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            background: rgba(0, 51, 102, 0.95);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+            padding: 15px 0;
+            border-bottom: 1px solid var(--bright-green);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--white);
+        }
+
+        .logo-accent {
+            color: var(--bright-green);
+        }
+
+        .hero {
+            padding: 120px 0 60px;
+            text-align: center;
+            background: linear-gradient(135deg, var(--dark-blue) 0%, var(--light-blue) 100%);
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .text-accent {
+            color: var(--bright-green);
+        }
+
+        .roadmap-container {
+            padding: 60px 0;
+        }
+
+        .roadmap-phase {
+            margin-bottom: 60px;
+            position: relative;
+        }
+
+        .phase-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .phase-number {
+            width: 60px;
+            height: 60px;
+            background: var(--bright-green);
+            color: var(--dark-blue);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-right: 20px;
+            flex-shrink: 0;
+        }
+
+        .phase-title {
+            font-size: 1.8rem;
+            color: var(--bright-green);
+        }
+
+        .phase-timeline {
+            color: var(--white);
+            opacity: 0.8;
+            margin-left: 20px;
+            font-style: italic;
+        }
+
+        .phase-content {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 30px;
+            border-radius: 15px;
+            border: 1px solid rgba(141, 198, 63, 0.2);
+            margin-left: 80px;
+        }
+
+        .phase-items {
+            list-style: none;
+        }
+
+        .phase-items li {
+            margin-bottom: 15px;
+            padding-left: 25px;
+            position: relative;
+        }
+
+        .phase-items li:before {
+            content: "•";
+            color: var(--bright-green);
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+            font-size: 1.2rem;
+        }
+
+        .utility-timeline {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 30px;
+            border-radius: 15px;
+            border: 1px solid rgba(141, 198, 63, 0.2);
+            margin-top: 60px;
+        }
+
+        .utility-timeline h2 {
+            color: var(--bright-green);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .timeline-items {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        .timeline-item {
+            background: rgba(141, 198, 63, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+            border: 1px solid var(--bright-green);
+            flex: 1;
+            min-width: 250px;
+            text-align: center;
+        }
+
+        .timeline-date {
+            color: var(--bright-green);
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        footer {
+            background: var(--black);
+            padding: 50px 0 25px;
+            text-align: center;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-bottom: 35px;
+        }
+
+        .footer-brand .logo {
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: var(--white);
+            text-decoration: none;
+            transition: color 0.3s ease;
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+
+        .footer-links a:hover {
+            color: var(--bright-green);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 25px;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .phase-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .phase-number {
+                margin-bottom: 15px;
+            }
+            
+            .phase-content {
+                margin-left: 0;
+            }
+            
+            .timeline-items {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">P<span class="logo-accent">DINK</span></div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>PickleDink <span class="text-accent">Roadmap</span></h1>
+            <p>Our strategic plan for building the future of pickleball on the blockchain</p>
+        </div>
+    </section>
+
+    <!-- Roadmap Content -->
+    <section class="roadmap-container">
+        <div class="container">
+            <!-- Phase 1 -->
+            <div class="roadmap-phase">
+                <div class="phase-header">
+                    <div class="phase-number">1</div>
+                    <h2 class="phase-title">Foundation & Launch</h2>
+                    <div class="phase-timeline">Q2-Q3 2025</div>
+                </div>
+                <div class="phase-content">
+                    <ul class="phase-items">
+                        <li>Smart contract deployment and token distribution</li>
+                        <li>Initial exchange listings (DEXs)</li>
+                        <li>Official website launch with full project information</li>
+                        <li>Social media channels establishment (Twitter, Telegram, Discord)</li>
+                        <li>Community growth initiatives and engagement programs</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Phase 3 -->
+            <div class="roadmap-phase">
+                <div class="phase-header">
+                    <div class="phase-number">2</div>
+                    <h2 class="phase-title">NFT Integration</h2>
+                    <div class="phase-timeline">Q4 2025</div>
+                </div>
+                <div class="phase-content">
+                    <ul class="phase-items">
+                        <li>NFT collection design and development</li>
+                        <li>Exclusive NFT airdrop for PDINK holders</li>
+                        <li>Merchandise production based on NFT designs</li>
+                        <li>Community voting on NFT traits and characteristics</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Phase 2 -->
+            <div class="roadmap-phase">
+                <div class="phase-header">
+                    <div class="phase-number">3</div>
+                    <h2 class="phase-title">Ecosystem Expansion</h2>
+                    <div class="phase-timeline">Q4 2025 - Q1 2026</div>
+                </div>
+                <div class="phase-content">
+                    <ul class="phase-items">
+                        <li>Staking platform launch (live before main platform)</li>
+                        <li>Staking rewards system implementation</li>
+                        <li>NFT utility integration with staking bonuses</li>
+                        <li>Community merchandise design and mockups release</li>
+                        <li>First community tournaments with PDINK rewards</li>
+                        <li>Partnership announcements with pickleball organizations</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Phase 4 -->
+            <div class="roadmap-phase">
+                <div class="phase-header">
+                    <div class="phase-number">4</div>
+                    <h2 class="phase-title">Platform Development</h2>
+                    <div class="phase-timeline">Q1-Q2 2026</div>
+                </div>
+                <div class="phase-content">
+                    <ul class="phase-items">
+                        <li>Platform UI/UX design and mockups release</li>
+                        <li>Beta testing group selection from community</li>
+                        <li>Smart contract audits and security enhancements</li>
+                        <li>Tournament system development</li>
+                        <li>Wallet integration and payment processing</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Phase 5 -->
+            <div class="roadmap-phase">
+                <div class="phase-header">
+                    <div class="phase-number">5</div>
+                    <h2 class="phase-title">Platform Launch</h2>
+                    <div class="phase-timeline">Q2 2026</div>
+                </div>
+                <div class="phase-content">
+                    <ul class="phase-items">
+                        <li>Full gaming platform launch</li>
+                        <li>Live tournament system with PDINK entry fees/rewards</li>
+                        <li>Player ranking and matchmaking system</li>
+                        <li>Mobile-responsive platform optimization</li>
+                        <li>Comprehensive user documentation and tutorials</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Phase 6 -->
+            <div class="roadmap-phase">
+                <div class="phase-header">
+                    <div class="phase-number">6</div>
+                    <h2 class="phase-title">PaddleTrac Integration</h2>
+                    <div class="phase-timeline">Q3 2026</div>
+                </div>
+                <div class="phase-content">
+                    <ul class="phase-items">
+                        <li>PaddleTrac app integration with PDINK rewards</li>
+                        <li>Develop "find my paddle" functionality with token incentives</li>
+                        <li>Implement activity tracking with earning mechanisms</li>
+                        <li>Cross-platform user account synchronization</li>
+                        <li>Mobile app development and deployment</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Phase 7 -->
+            <div class="roadmap-phase">
+                <div class="phase-header">
+                    <div class="phase-number">7</div>
+                    <h2 class="phase-title">Ecosystem Growth</h2>
+                    <div class="phase-timeline">Q4 2026</div>
+                </div>
+                <div class="phase-content">
+                    <ul class="phase-items">
+                        <li>Tier 2 CEX listings pursuit</li>
+                        <li>International market expansion</li>
+                        <li>Professional pickleball partnerships</li>
+                        <li>Mobile app standalone development</li>
+                        <li>Additional game modes and features</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Phase 8 -->
+            <div class="roadmap-phase">
+                <div class="phase-header">
+                    <div class="phase-number">8</div>
+                    <h2 class="phase-title">Long-Term Vision</h2>
+                    <div class="phase-timeline">2027+</div>
+                </div>
+                <div class="phase-content">
+                    <ul class="phase-items">
+                        <li>Become standard currency for pickleball ecosystems</li>
+                        <li>Expand to other racket sports</li>
+                        <li>Develop proprietary hardware integration</li>
+                        <li>Establish PDINK as recreational sports token standard</li>
+                        <li>Global tournament sponsorship and events</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Utility Timeline -->
+            <div class="utility-timeline">
+                <h2>Token Utility Expansion Timeline</h2>
+                <div class="timeline-items">
+                    <div class="timeline-item">
+                        <div class="timeline-date">Q2-Q3 2025</div>
+                        <p>Token launch and foundation</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-date">Q4 2025</div>
+                        <p>NFT utility and airdrops</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-date">Q1 2026</div>
+                        <p>Staking rewards live</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-date">Q2-Q3 2026</div>
+                        <p>Platform entry fees and prizes</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-date">Q4 2026</div>
+                        <p>PaddleTrac integration rewards</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-date">2027+</div>
+                        <p>Expanded sports ecosystem utilities</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="logo">P<span class="logo-accent">DINK</span></div>
+                    <p>The Currency of the Court</p>
+                </div>
+                <div class="footer-links">
+                    <a href="index.html">Home</a>
+                    <a href="whitepaper.html">Whitepaper</a>
+                    <a href="docs.html">Docs</a>
+                    <a href="#">Contact</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 PickleDink (PDINK). All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
